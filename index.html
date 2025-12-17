@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>myMinecraftRomance</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#7fbf9b;
+  --secondary:#fffaf4;
+  --accent:#e7c27d;
+  --dark:#1e2a23;
+  --glass:rgba(255,255,255,.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#eaf7ef,#fff4f8);
+  color:var(--dark);
+}
+
+h1,h2,h3{font-family:'Poppins',sans-serif}
+
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  backdrop-filter:blur(12px);
+  background:var(--glass);
+  z-index:1000;
+}
+
+.logo{
+  font-weight:700;
+  font-size:20px;
+}
+
+.menu-btn{
+  font-size:30px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.menu{
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(12px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  transform:translateX(100%);
+  transition:.4s ease;
+  z-index:999;
+}
+
+.menu.active{transform:translateX(0)}
+
+.menu a{
+  font-size:20px;
+  text-decoration:none;
+  color:var(--dark);
+  font-weight:500;
+}
+
+.page{
+  display:none;
+  min-height:100vh;
+  padding:90px 20px 40px;
+  animation:fade .5s ease;
+}
+
+.page.active{display:block}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+  height:calc(100vh - 120px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center;
+}
+
+.hero h1{font-size:42px}
+.hero p{opacity:.85;margin:10px 0}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:10px;
+  padding:12px 22px;
+  border-radius:30px;
+  background:var(--primary);
+  color:#fff;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.btn.alt{
+  background:var(--accent);
+  color:#333;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:16px;
+  text-align:center;
+  transition:.3s;
+}
+
+.card:hover{transform:translateY(-6px)}
+
+.card .material-icons{
+  font-size:36px;
+  color:var(--primary);
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.gallery img:hover{transform:scale(1.05)}
+
+.video{
+  background:#fff;
+  padding:16px;
+  border-radius:16px;
+  margin-bottom:20px;
+}
+
+.rules li{
+  list-style:none;
+  display:flex;
+  gap:10px;
+  padding:10px 0;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  opacity:.6;
+  font-size:14px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.avatar {
+  width: 110px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  border: 3px solid #4caf50;
+}
+
+.card h3 {
+  margin: 6px 0;
+}
+
+.card .material-icons {
+  font-size: 36px;
+  color: #4caf50;
+  margin: 10px 0;
+}
+
+.btn.chat {
+  margin-top: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #25D366;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn.chat:hover {
+  background: #1ebe5d;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Lightbox */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 999;
+}
+
+#lightbox.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#lightbox img {
+  max-width: 90%;
+  max-height: 75vh;
+  border-radius: 14px;
+  animation: zoomIn 0.35s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+#lightbox .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 34px;
+  color: white;
+  cursor: pointer;
+}
+
+#downloadBtn {
+  margin-top: 15px;
+  padding: 10px 18px;
+  background: #ffffff;
+  color: #000;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+#downloadBtn:hover {
+  background: #eaeaea;
+} 
+
+.server-box {
+  max-width: 420px;
+  margin: auto;
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  text-align: center;
+}
+
+.server-box h3 {
+  margin-bottom: 10px;
+}
+
+.server-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.2);
+}
+
+.server-info:last-child {
+  border-bottom: none;
+}
+
+.label {
+  opacity: 0.7;
+}
+
+.value {
+  font-weight: 600;
+}
+
+.coming .value {
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+.btn.disabled {
+  margin-top: 15px;
+  position: relative;
+}
+
+.btn.disabled::after {
+  content: "COMING SOON";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.btn.disabled:hover::after {
+  opacity: 1;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.4s;
+}
+
+<!-- HOME -->
+.video-card {
+  background: #f5f5f5;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.video-title {
+  font-size: 16px;
+  margin: 8px 0 4px;
+}
+
+.video-desc {
+  font-size: 13px;
+  color: #333;
+}
+
+.addon-btn {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #4CAF50;
+  color: white;
+  cursor: pointer;
+}
+
+.addon-btn:hover {
+  background: #43a047;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  max-width: 300px;
+  margin: 25% auto;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.download-btn {
+  display: block;
+  margin: 10px 0;
+  padding: 8px;
+  background: #2196F3;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.close-btn {
+  background: #ccc;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">myMinecraftRomance</div>
+  <span class="material-icons menu-btn" id="menuBtn">menu</span>
+</nav>
+
+<div class="menu" id="menu">
+  <a onclick="openPage('home')">Home</a>
+  <a onclick="openPage('about')">Admin Server</a>
+  <a onclick="openPage('gallery')">Gallery Server</a>
+  <a onclick="openPage('videos')">Share Addon</a>
+  <a onclick="openPage('rules')">Rules Server</a>
+  <a onclick="openPage('join')">Join Server</a>
+</div>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>myMinecraftRomance</h1>
+    <p>Selamat datang di server Minecraft kami, sebuah komunitas tempat petualangan, kreativitas, dan kebersamaan bertemu. Server ini dibangun untuk semua pemain—baik pemula maupun veteran—yang ingin bermain dengan nyaman, adil, dan penuh keseruan.
+
+Kami mengutamakan komunitas yang ramah, sistem permainan yang seimbang, serta pengalaman bermain yang stabil dan menyenangkan. Di sini, kamu bisa membangun, bertualang, berkolaborasi dengan pemain lain, dan menciptakan cerita unikmu sendiri.
+
+Dengan admin yang aktif, dan update berkala, kami berkomitmen untuk terus menghadirkan pengalaman terbaik bagi setiap pemain. Bukan sekadar server, ini adalah rumah kedua untuk para pemain Minecraft.
+
+Bergabunglah sekarang, bangun basemu, dan jadilah bagian dari komunitas kami.</p>
+    <a class="btn" onclick="openPage('join')">
+      <span class="material-icons">login</span>Join Server
+    </a>
+<a class="btn alt" href="https://discord.gg/f5pkGGtQ" target="_blank">
+  <span class="material-icons">chat</span>
+ Join Discord
+</a>
+<a class="btn alt" href="https://chat.whatsapp.com/B5j3SEUQQlLG5QL5K5yFlS?mode=hqrc" target="_blank">
+  <span class="material-icons">groups</span>
+  Grup WhatsApp
+</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <h2>Para Admin Server</h2><br>
+
+  <div class="cards">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <img src="https://imgur.com/kLTIdpp.jpg" alt="Leonard" class="avatar">
+      <h3>Rico</h3>
+
+      <span class="material-icons">groups</span>
+      <p>Tanya apa aja</p>
+
+      <a class="btn chat"
+         href="https://wa.me/6283893758592"
+         target="_blank">
+        <span class="material-icons">chat</span>
+        Chat Admin
+      </a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <img src="https://imgur.com/f48V4FC.jpg" alt="Rafael" class="avatar">
+      <h3>Danu</h3>
+
+      <span class="material-icons">groups</span>
+      <p>Tanya apa aja</p>
+
+      <a class="btn chat"
+         href="https://wa.me/6285702547064"
+         target="_blank">
+        <span class="material-icons">chat</span>
+        Chat Admin
+      </a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <img src="https://imgur.com/xgj5VaT.jpg" alt="Alex" class="avatar">
+      <h3>Dimas</h3>
+
+      <span class="material-icons">groups</span>
+      <p>Tanya apa aja</p>
+
+      <a class="btn chat"
+         href="https://wa.me/6285817626639"
+         target="_blank">
+        <span class="material-icons">chat</span>
+        Chat Admin
+      </a>
+    </div>
+       <!-- Card 3 -->
+    <div class="card">
+      <img src="https://imgur.com/mljgMAU.jpg" alt="Alex" class="avatar">
+      <h3>Nazla</h3>
+
+      <span class="material-icons">groups</span>
+      <p>Tanya apa aja</p>
+
+      <a class="btn chat"
+         href="https://wa.me/62895377405464"
+         target="_blank">
+        <span class="material-icons">chat</span>
+        Chat Admin
+      </a>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="page">
+  <h2>Gallery Server</h2><br>
+
+  <div class="gallery">
+    <img src="https://imgur.com/R1p0nd1.jpg">
+    <img src="https://imgur.com/77QiICb.jpg">
+    <img src="https://imgur.com/LYQyYgB.jpg">
+    <img src="https://imgur.com/8MlgnwO.jpg">
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <span class="close">&times;</span>
+  <img id="lightbox-img">
+  <a id="downloadBtn" download>Download</a>
+</div>
+
+<!-- VIDEOS -->
+<section id="videos" class="page">
+  <h2>BAGI BAGI ADDON #COOMING SOON GES</h2><br>
+
+  <div class="video-card">
+    <iframe width="100%" height="220"
+      src="https://www.youtube.com/embed/KeBJs8kJHfs"
+      allowfullscreen></iframe>
+
+    <!-- Judul Video -->
+    <h3 class="video-title">Subscribe Channel GW YAKK!!😁😁</h3>
+
+    <!-- Deskripsi -->
+    <p class="video-desc">
+      Masih Tahap Pengembangan
+    </p>
+
+    <!-- Tombol Download -->
+    <button class="addon-btn" onclick="openAddon()">
+      Download
+    </button>
+  </div>
+</section>
+
+<!-- POPUP / MODAL -->
+<div id="addonModal" class="modal">
+  <div class="modal-content">
+    <h3>ADDON</h3>
+    <p><strong>Nama Addon:</strong> COOMINGSOON</p>
+
+    <a href="LINK_DOWNLOAD_ADDON_KAMU.mcaddon" class="download-btn" download>
+       Download Addon
+    </a>
+
+    <button class="close-btn" onclick="closeAddon()">Tutup</button>
+  </div>
+</div>
+<!-- RULES -->
+<section id="rules" class="page">
+  <h2>Server Rules</h2>
+  <ul class="rules">
+    <li><span class="material-icons">check_circle</span>No Toxic</li>
+    <li><span class="material-icons">check_circle</span>No Cheat</li>
+    <li><span class="material-icons">check_circle</span>Respect Everyone</li>
+  </ul>
+</section>
+
+<!-- JOIN -->
+<section id="join" class="page">
+  <h2>Join Server</h2><br>
+
+  <!-- REALMS -->
+  <div class="server-box">
+    <h3>Realms</h3>
+    <p>Copy kode di bawah untuk join</p>
+
+    <strong id="realmsCode">
+      https://realms.gg/m6XKbsiwnjxwZ2A
+    </strong><br><br>
+
+    <a class="btn" onclick="copyCode()">
+      <span class="material-icons">content_copy</span>
+      Copy Realms Code
+    </a>
+  </div>
+
+  <br>
+
+  <!-- SERVER IP (COMING SOON) -->
+  <div class="server-box coming">
+    <h3>Server</h3>
+
+    <div class="server-info">
+      <span class="label">Nama Server</span>
+      <span class="value">MyMinecraftRomance</span>
+    </div>
+
+    <div class="server-info">
+      <span class="label">IP</span>
+      <span class="value">Coming Soon</span>
+    </div>
+
+  <div class="server-info">
+      <span class="label">Port</span>
+      <span class="value">Coming Soon</span>
+    </div>
+
+    <a class="btn disabled" onclick="comingSoon()">
+      <span class="material-icons">content_copy</span>
+      Copy IP & Port
+    </a>
+  </div>
+</section>
+<footer>
+© 2025 myMinecraftRomance • 
+</footer>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const menu=document.getElementById('menu');
+
+menuBtn.onclick=()=>{
+  menu.classList.toggle('active');
+  menuBtn.textContent=menu.classList.contains('active')?'close':'menu';
+}
+
+function openPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  menu.classList.remove('active');
+  menuBtn.textContent='menu';
+  window.scrollTo(0,0);
+}
+
+function copyCode(){
+  navigator.clipboard.writeText('https://realms.gg/m6XKbsiwnjxwZ2A');
+  alert('Code berhasil disalin!');
+}
+  const images = document.querySelectorAll(".gallery img");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const downloadBtn = document.getElementById("downloadBtn");
+  const closeBtn = document.querySelector(".close");
+
+  images.forEach(img => {
+    img.addEventListener("click", () => {
+      lightbox.classList.add("active");
+      lightboxImg.src = img.src;
+      downloadBtn.href = img.src;
+    });
+  });
+
+  closeBtn.addEventListener("click", () => {
+    lightbox.classList.remove("active");
+  });
+
+  lightbox.addEventListener("click", e => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove("active");
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      lightbox.classList.remove("active");
+    }
+  });
+  
+  function comingSoon() {
+    const btn = event.currentTarget;
+    btn.classList.add("shake");
+    setTimeout(() => btn.classList.remove("shake"), 400);
+  }
+  
+function openAddon() {
+  document.getElementById("addonModal").style.display = "block";
+}
+
+function closeAddon() {
+  document.getElementById("addonModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
